@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Duroos from "../public/lib/durros-final.json";
 import localFont from "next/font/local"
-import { Aref_Ruqaa } from "next/font/google";
 
 const samarkan = localFont({
   src: '../public/font/samarkan.ttf',
@@ -13,12 +12,6 @@ const indopak = localFont({
   variable: '--font-indopak',
 })
 
-const arefRuqaa = Aref_Ruqaa({
-  subsets: ["arabic"], // or ["latin", "arabic"] if you want both
-  weight: ["400", "700"], // available weights
-  variable: "--font-aref-ruqaa",
-  display: "swap",
-})
 
 interface RawItem {
   slug?: string;

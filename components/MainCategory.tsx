@@ -5,7 +5,6 @@ import Slider from "react-slick";
 import Link from "next/link";
 import { Box, IconButton } from "@mui/material";
 import localFont from "next/font/local";
-import { ArrowRightEndOnRectangleIcon } from '@heroicons/react/24/outline';
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Aref_Ruqaa, Changa, Noto_Nastaliq_Urdu } from "next/font/google";
@@ -15,15 +14,8 @@ const samarkan = localFont({
   variable: "--font-samarkan",
 });
 const notoNastaliq = Noto_Nastaliq_Urdu({ subsets: ['latin'], weight: ['700'] });
-const arefRuqaa = Aref_Ruqaa({
-  subsets: ["arabic"], // or ["latin", "arabic"] if you want both
-  weight: ["400", "700"], // available weights
-  variable: "--font-aref-ruqaa",
-  display: "swap",
-});
-const changa = Changa({ subsets: ['latin'], weight: ['700'] });
 
-const ARABIC_FONT = { fontFamily: "'Amiri', 'Scheherazade New', serif" };
+const changa = Changa({ subsets: ['latin'], weight: ['700'] });
 
 type Status = "completed" | "ongoing";
 
@@ -39,21 +31,6 @@ const STATUS_STYLE: Record<Status, { label: string; dot: string; glow: string }>
     dot: "bg-red-500",
     glow: "shadow-[0_0_8px_3px_rgba(239,68,68,0.75)]",
   },
-};
-
-// Aged paper: grain + uneven stains + darkened edges
-const PAPER_GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.1  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
-
-const PAPER_STYLE: React.CSSProperties = {
-  backgroundColor: "#f0e0b6",
-  backgroundImage: [
-    PAPER_GRAIN,
-    "radial-gradient(circle at 20% 15%, rgba(160,110,40,0.25) 0, transparent 35%)",
-    "radial-gradient(circle at 80% 85%, rgba(140,90,30,0.30) 0, transparent 40%)",
-    "radial-gradient(ellipse at center, rgba(255,245,215,0.6) 0%, rgba(200,160,90,0.35) 100%)",
-  ].join(","),
-  boxShadow:
-    "inset 0 0 40px rgba(120,80,20,0.45), inset 0 0 8px rgba(90,60,10,0.4), 4px 6px 14px rgba(0,0,0,0.25)",
 };
 
 const arrowSx = {
@@ -166,7 +143,6 @@ export default function MainCategory() {
 
         <Slider ref={sliderRef} {...settings}>
           {duroos.map((item, index) => {
-            const st = STATUS_STYLE[item.status];
             const external = !item.link.includes("zafarulhasan.com");
             return (
               <Box key={index} px={0.5} py={2} textAlign="center">
