@@ -37,8 +37,6 @@ const CATEGORY_NAME = "Tafseerul Quran";
 // Change this list (or its order) to pick which surahs appear on the home page.
 const FEATURED_SLUGS = ["an-nisa", "al-fatihah", "al-baqarah", "al-imran"];
 
-const ARABIC_FONT = { fontFamily: "'Amiri', 'Scheherazade New', serif" };
-
 const HEX =
   "[clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)]";
 

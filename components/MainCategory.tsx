@@ -7,7 +7,7 @@ import { Box, IconButton } from "@mui/material";
 import localFont from "next/font/local";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { Aref_Ruqaa, Changa, Noto_Nastaliq_Urdu } from "next/font/google";
+import { Changa, Noto_Nastaliq_Urdu } from "next/font/google";
 
 const samarkan = localFont({
   src: "../public/font/samarkan.ttf",
@@ -19,19 +19,6 @@ const changa = Changa({ subsets: ['latin'], weight: ['700'] });
 
 type Status = "completed" | "ongoing";
 
-// completed = blue glow, ongoing = red glow
-const STATUS_STYLE: Record<Status, { label: string; dot: string; glow: string }> = {
-  completed: {
-    label: "Completed",
-    dot: "bg-blue-500",
-    glow: "shadow-[0_0_8px_3px_rgba(59,130,246,0.75)]",
-  },
-  ongoing: {
-    label: "Ongoing",
-    dot: "bg-red-500",
-    glow: "shadow-[0_0_8px_3px_rgba(239,68,68,0.75)]",
-  },
-};
 
 const arrowSx = {
   bgcolor: "#e1b722",
