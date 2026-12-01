@@ -271,7 +271,6 @@ function SurahCard({ surah, basePath }: { surah: Surah; basePath: string }) {
 }
 
 
-
 /* ---------- Juz card ---------- */
 function JuzCard({
     juz,

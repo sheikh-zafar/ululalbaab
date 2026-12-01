@@ -56,22 +56,22 @@ const settings = {
 
 // Book data
 const duroos = [
-    { title: "Al Arba'oona Nawawiyyah", src: "/images/taweel/3.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/al-arbaoona-nawawiyyah" },
-    { title: "Sharh As-Sunnah", src: "/images/taweel/9.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/sharh-as-sunnah" },
-    { title: "Bulugh al-Maram", src: "/images/taweel/1.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/bulugh-al-maram" },
-    { title: "Usool ath-Thalathah", src: "/images/taweel/8.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/usool-al-thalatha" },
-    { title: "Kitab at-Tawheed", src: "/images/taweel/12.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/kitab-at-tawheed" },
-    { title: "At Targeeb wat Tarheeb Munzari", src: "/images/taweel/2.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/at-targeeb-wat-tarheeb-muzari" },
-    { title: "Shamail al-Muhammadiyah", src: "/images/taweel/7.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/shamail-al-muhammadiyah" },
-    { title: "Riyad us-Saliheen", src: "/images/taweel/6.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/riyad-us-saliheen" },
+    { title: "Al Arba'oona Nawawiyyah", arabicTitle: "الربعون نواوية", src: "/images/taweel/3.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/al-arbaoona-nawawiyyah" },
+    { title: "Sharh As-Sunnah", arabicTitle: "شرح السنة", src: "/images/taweel/9.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/sharh-as-sunnah" },
+    { title: "Bulugh al-Maram", arabicTitle: "بلوغ المرام", src: "/images/taweel/1.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/bulugh-al-maram" },
+    { title: "Usool ath-Thalathah", arabicTitle: "أصول الثلاثة", src: "/images/taweel/8.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/usool-al-thalatha" },
+    { title: "Kitab at-Tawheed", arabicTitle: "كتاب التوحيد", src: "/images/taweel/12.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/kitab-at-tawheed" },
+    { title: "At Targeeb wat Tarheeb Munzari", arabicTitle: "الترغيب و الترهيب", src: "/images/taweel/2.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/at-targeeb-wat-tarheeb-muzari" },
+    { title: "Shamail al-Muhammadiyah", arabicTitle: "الشمائل المحمدية", src: "/images/taweel/7.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/shamail-al-muhammadiyah" },
+    { title: "Riyad us-Saliheen", arabicTitle: "رياض الصالحين", src: "/images/taweel/6.png", link: "https://www.zafarulhasan.com/duroos/dawrah-ilmiyyah-taweel/riyad-us-saliheen" },
 ];
 
 export default function TaweelCarousel() {
     return (
         <div className="xxl:mx-16 xl:mx-16 lg:mx-16 sm:mx-12 md:mx-12 xxs:mx-5 xs:mx-5 s:mx-5 xxl:mt-20 xl:mt-20 lg:mt-20 sm:mt-12 md:mt-12 s:mt-8 xs:mt-8 xxs:mt-8">
 
-            <h2 className={`text-dustygray xl:text-4xl xxl:text-4xl lg:text-4xl md:text-4xl sm:text-2xl xs:text-xl s:text-xl font-extrabold font-poppins ${samarkan.className}`}>
-                Dawrah Ilmiyyah (Taweel) - (دورہ علمیہ (طویل))
+            <h2 className={`text-secondarytext xl:text-5xl xxl:text-5xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
+                Dawrah Ilmiyyah Taweel - دورہ علمیہ طویل
             </h2>
 
             <hr className="bg-bgcolor text-2xl" />
@@ -99,8 +99,6 @@ export default function TaweelCarousel() {
                             >
                                 {book.title}
                             </Typography>
-
-
                         </Box>
                     ))}
                 </Slider>

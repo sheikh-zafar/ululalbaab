@@ -13,6 +13,8 @@ const samarkan = localFont({
   variable: '--font-samarkan',         // Defines a CSS variable name
 })
 
+
+
 const settings = {
   arrows: false,
   dots: false,
@@ -109,7 +111,7 @@ function VideoCard({ book, onOpenModal }: { book: typeof books[0]; onOpenModal: 
         className="rounded-3xl mx-auto object-cover pointer-events-none overflow-hidden"
       />
       {/* Title displayed below the video */}
-      <h3 className=" mt-2 font-semibold text-gray-800 text-sm sm:text-base px-1">
+      <h3 className="mt-2 font-semibold text-gray-800 text-sm sm:text-base px-1">
         {book.title}
       </h3>
     </div>
@@ -131,7 +133,7 @@ export default function PopularSharh() {
           mb: 2,
         }}
       >
-        <h2 className={`text-dustygray xl:text-4xl xxl:text-4xl lg:text-4xl md:text-4xl sm:text-2xl xs:text-xl s:text-xl font-extrabold font-poppins ${samarkan.className}`}>
+        <h2 className={`text-secondarytext xl:text-5xl xxl:text-5xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
           Weekly Duroos - ہفتہ وار
         </h2>
 
@@ -181,8 +183,8 @@ export default function PopularSharh() {
             height: { xs: "100vh", sm: "auto" },
             maxWidth: { xs: "100vw", sm: "90vw" },
             maxHeight: { xs: "100vh", sm: "90vh" },
-            m: { xs: 0, sm: "auto" }, // Remove margin on mobile for true edge-to-edge
-            borderRadius: { xs: 0, sm: 2 }, // Optional: remove border radius on mobile
+            m: { xs: 0, sm: "auto" },
+            borderRadius: { xs: 0, sm: 2 },
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -210,7 +212,7 @@ export default function PopularSharh() {
                 autoPlay
                 playsInline
                 // Use Tailwind responsive classes to let the video scale fluidly on mobile
-                className="w-full h-auto max-h-[60vh] sm:w-[400px] sm:h-[600px] sm:max-h-[70vh] border-2 border-black rounded-xl object-contain overflow-hidden"
+                className="w-full h-auto max-h-[60vh] sm:w-100 sm:h-150 sm:max-h-[70vh] border-2 border-black rounded-xl object-contain overflow-hidden"
               />
               <div className="mt-3 text-center px-4">
                 <h3 className="font-bold text-lg">{selectedVideo.title}</h3>

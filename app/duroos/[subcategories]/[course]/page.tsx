@@ -325,11 +325,11 @@ export default async function CoursePage({ params }: { params: Params }) {
               width={1200}
               height={400}
               className="rounded-xl shadow-sm border"
+              unoptimized
             />
           )}
 
           <div className="flex-1 w-full">
-            {/* Arabic name (Tafseerul Quran) */}
             {sub.arabic && (
               <p
                 dir="rtl"
@@ -430,6 +430,7 @@ export default async function CoursePage({ params }: { params: Params }) {
                       className="w-32 h-auto object-cover shrink-0"
                       width={50}
                       height={50}
+                      unoptimized
                     />
                   )}
                   <span className="text-sm text-gray-700 py-2 pr-2 leading-snug self-center">

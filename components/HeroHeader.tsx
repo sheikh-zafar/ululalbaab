@@ -303,8 +303,6 @@ export default function HeroHeader() {
                             height={50}
                         />
                     </Link>
-
-
                 </div>
             </header>
         </div>

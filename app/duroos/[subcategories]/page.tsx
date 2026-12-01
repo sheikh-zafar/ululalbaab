@@ -108,7 +108,6 @@ export default async function SubcategoriesPage({ params }: { params: Params }) 
 
     if (!data) notFound();
 
-    // Tafseerul Quran: different data shape -> dedicated Surah/Juz view
     if (data.category === TAFSEER_CATEGORY) {
         return (
             <div className="p-4 max-w-7xl mx-auto my-20">

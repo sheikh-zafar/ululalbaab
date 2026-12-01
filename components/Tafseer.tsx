@@ -1,10 +1,23 @@
 import Link from "next/link";
 import Duroos from "../public/lib/durros-final.json";
 import localFont from "next/font/local"
+import { Aref_Ruqaa } from "next/font/google";
 
 const samarkan = localFont({
   src: '../public/font/samarkan.ttf',
   variable: '--font-samarkan',
+})
+
+const indopak = localFont({
+  src: '../public/font/indopak_tarteel/indopak.ttf',
+  variable: '--font-indopak',
+})
+
+const arefRuqaa = Aref_Ruqaa({
+  subsets: ["arabic"], // or ["latin", "arabic"] if you want both
+  weight: ["400", "700"], // available weights
+  variable: "--font-aref-ruqaa",
+  display: "swap",
 })
 
 interface RawItem {
@@ -12,6 +25,7 @@ interface RawItem {
   number?: number;
   arabic?: string;
   title?: string;
+  juz?: string;
   image?: string;
   status?: string;
   videos?: unknown[];
@@ -70,82 +84,107 @@ export default function HomeTafseer() {
 
   return (
     <section className="xxl:mx-16 xl:mx-16 lg:mx-16 sm:mx-12 md:mx-12 xxs:mx-5 xs:mx-5 s:mx-5 xxl:mt-20 xl:mt-20 lg:mt-20 sm:mt-12 md:mt-12 s:mt-8 xs:mt-8 xxs:mt-8">
-      <h2 className={`text-dustygray text-4xl md:text-3xl sm:text-2xl xs:text-2xl xxs:text-2xl font-extrabold font-sans ${samarkan.className}`}>
-        {category.category}
+      <h2 className={`text-secondarytext xl:text-5xl xxl:text-5xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
+        {category.category} - تفسیر القرآن
       </h2>
       <hr className="bg-bgcolor text-2xl my-4" />
-
       <div className="grid grid-cols-3 gap-4 xl:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 xs:grid-cols-1 xxs:grid-cols-1 xs:gap-4 xxs:gap-4 max-w-7xl mx-auto">
-
         {featured.map((sub) => {
           const status = getStatus(sub);
           return (
             <div key={`${sub.number}-${sub.slug}`}>
               <Link
                 href={`/duroos/${CATEGORY_SLUG}/${sub.slug}`}
-                className="flex items-center justify-between p-4 rounded-xl border border-whiterock bg-bgcolor shadow-sm transition hover:border-primarytext px-2 py-1.5 text-sm text-secondarytext hover:bg-whiterock hover:text-primarytext"
+                className="flex items-center justify-between rounded-xl border border-whiterock bg-bgcolor shadow-sm transition hover:border-primarytext p-4 text-sm text-secondarytext hover:bg-whiterock hover:text-primarytext"
               >
-                <span className="flex items-center gap-2">
-                  <span className={`flex h-12 w-12 items-center justify-center bg-primarytext font-bold text-white ${HEX}`}>{sub.number}.</span>
-                  {sub.title}
-                  <span className="text-xs text-dustygray">({sub.videos?.length})</span>
+                <span className="flex flex-row items-center gap-2">
+                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center bg-zafarlogo text-xl font-bold text-white ${HEX}`}>
+                    {sub.juz}
+                  </span>
+                  <div className="flex flex-col items-start text-left">
+                    {sub.arabic && (
+                      <span
+                        dir="rtl"
+                        className={`w-full text-left text-2xl text-mughal ${indopak.className}`}
+
+                      >
+                        {sub.arabic}
+                      </span>
+                    )}
+                    <div>{sub.title}</div>
+                  </div>
                 </span>
-                <span className="flex items-center gap-2">
-                  {sub.arabic && (
-                    <span dir="rtl" className="text-lg text-mughal" style={ARABIC_FONT}>
-                      {sub.arabic}
-                    </span>
-                  )}
-                  <span
-                    title={STATUS_LABEL[status]}
-                    aria-label={STATUS_LABEL[status]}
-                    className={`h-2.5 w-2.5 rounded-full ${STATUS_COLOR[status]}`}
-                  />
+                <span className="flex flex-col items-start gap-1 text-xs">
+                  <span className="rounded-full bg-whiterock px-2 py-0 text-xs font-semibold text-primarytext">Juz {sub.juz}</span>
+                  <span className="flex items-center gap-2">
+                    <span className="text-xs text-dustygray">({sub.videos?.length})</span>
+                    <span
+                      title={STATUS_LABEL[status]}
+                      aria-label={STATUS_LABEL[status]}
+                      className={`h-2.5 w-2.5 rounded-full ${STATUS_COLOR[status]}`}
+                    />
+                  </span>
                 </span>
               </Link>
-
             </div>
-
           );
         })}
         <div>
           <Link
             href={`https://www.youtube.com/playlist?list=PLmZP1KIsC-hnAHHcPBXl9Dp4mFY5aLUTs`}
-            className="flex items-center justify-between p-4 rounded-xl border border-whiterock bg-bgcolor shadow-sm transition hover:border-primarytext px-2 py-1.5 text-sm text-secondarytext hover:bg-whiterock hover:text-primarytext"
+            className="flex items-center justify-between rounded-xl border border-whiterock bg-bgcolor shadow-sm transition hover:border-primarytext p-4 text-sm text-secondarytext hover:bg-whiterock hover:text-primarytext"
           >
-            <span className="flex items-center gap-2">
-              <span className={`flex h-12 w-12 items-center justify-center bg-primarytext font-bold text-white ${HEX}`}>{29}</span>
-              Juz 29
-              <span className="text-xs text-dustygray">(17)</span>
-            </span>
-            <span className="flex items-center gap-2">
-
-              <span dir="rtl" className="text-lg text-mughal" style={ARABIC_FONT}>
-                جزء تبارك
+            <span className="flex flex-row items-center gap-2">
+              <span className={`flex h-14 w-14 shrink-0 items-center justify-center bg-zafarlogo text-xl font-bold text-white ${HEX}`}>
+                ج 29
               </span>
-              <span
-                title={"completed"}
-                aria-label={"completed"}
-                className={`h-2.5 w-2.5 rounded-full bg-sky-500`}
-              />
+              <div className="flex flex-col items-start text-left">
+                <span
+                  dir="rtl"
+                  className={`w-full text-left text-2xl text-mughal ${indopak.className}`}
+                >
+                  جزء تبارك
+                </span>
+                <div>Juz Tabarak</div>
+              </div>
+            </span>
+            <span className="flex flex-col items-start gap-1 text-xs">
+              <span className="rounded-full bg-whiterock px-2 py-0 text-xs font-semibold text-primarytext">Juz 29</span>
+              <span className="flex items-center gap-2">
+                <span className="text-xs text-dustygray">(17)</span>
+                <span
+                  title={'completed'}
+                  aria-label={'completed'}
+                  className={`h-2.5 w-2.5 rounded-full bg-sky-500`}
+                />
+              </span>
             </span>
           </Link>
         </div>
         <div>
           <Link
             href={`/duroos/tafseerul-quran`}
-            className="flex items-center justify-between p-4 rounded-xl border border-whiterock bg-bgcolor shadow-sm transition hover:border-primarytext px-2 py-1.5 text-sm text-secondarytext hover:bg-whiterock hover:text-primarytext"
+            className="flex items-center justify-between rounded-xl border border-whiterock bg-bgcolor shadow-sm transition hover:border-primarytext p-4 text-sm text-secondarytext hover:bg-whiterock hover:text-primarytext"
           >
-            <span className="flex items-center gap-2">
-              <span className={`flex h-12 w-12 items-center justify-center bg-primarytext font-bold text-white ${HEX}`}>29</span>
-              View More
-            </span>
-            <span className="flex items-center gap-2">
-              <span dir="rtl" className="text-lg text-mughal" style={ARABIC_FONT}>
-                +110 more
+            <span className="flex flex-row items-center gap-2">
+              <span className={`flex h-14 w-14 shrink-0 items-center justify-center bg-zafarlogo text-xl font-bold text-white ${HEX}`}>
+                110+
               </span>
+              <div className="flex flex-col items-start gap-1 text-left">
+                <div className={`${indopak.className} text-2xl`}>مزيد</div>
+                <span
+                  dir="rtl"
+                  className={`w-full text-left text-mughal`}
+                >
+                  View More
+                </span>
+
+              </div>
             </span>
-          </Link></div>
+
+          </Link>
+
+        </div>
       </div>
     </section>
   );

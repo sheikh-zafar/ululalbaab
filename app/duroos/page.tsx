@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import Duroos from "../../public/lib/duroos.json";
+import Duroos from "../../public/lib/durros-final.json";
 
 export const viewport = {
   width: 'device-width',
