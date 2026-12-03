@@ -21,15 +21,30 @@ type Status = "completed" | "ongoing";
 
 
 const arrowSx = {
+  display: "inline-flex",
+  "@media (min-width: 640px)": {
+    display: "none",
+  },
+  "@media (min-width: 768px)": {
+    display: "none",
+  },
+  "@media (min-width: 1280px)": {
+    display: "none",
+  },
+  "@media (min-width: 1536px)": {
+    display: "none",
+  },
+
   bgcolor: "#e1b722",
   borderRadius: "0px",
   border: "1px solid black",
   borderBottom: "4px solid #a8840d",
   color: "black",
+  width: "48%",
   transition: "all 75ms linear",
   "&:hover": {
     bgcolor: "#ecc335",
-    borderBottomColor: "#bfa122"
+    borderBottomColor: "#bfa122",
   },
   "&:active": {
     transform: "translateY(3px)",
@@ -172,6 +187,31 @@ export default function MainCategory() {
             );
           })}
         </Slider>
+        <Box sx={{ display: { xs: "flex", lg: "none", padding: "5px" } }} gap={2}>
+          <IconButton
+            size="small"
+            sx={{
+              ...arrowSx,
+              borderTopLeftRadius: "10px",
+              borderBottomLeftRadius: "10px"
+            }
+            }
+            onClick={() => sliderRef.current?.slickPrev()}
+          >
+            <ChevronLeftIcon />
+          </IconButton>
+          <IconButton
+            size="small"
+            sx={{
+              ...arrowSx,
+              borderTopRightRadius: "10px",
+              borderBottomRightRadius: "10px",
+            }}
+            onClick={() => sliderRef.current?.slickNext()}
+          >
+            <ChevronRightIcon />
+          </IconButton>
+        </Box>
       </Box>
     </div>
   );

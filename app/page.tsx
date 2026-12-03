@@ -5,6 +5,7 @@ import Tafseer from "@/components/Tafseer"
 import TaweelCarousel from "@/components/TaweelCarousel"
 import AamDuroos from "@/components/AamDuroos"
 import HeroHeader from "@/components/HeroHeader"
+import MukhtasarCarousel from "@/components/MukhtasarCarousel"
 
 interface AladhanResponse {
   data: {
@@ -300,6 +301,7 @@ export default async function Home() {
         <MainCategory />
         <Tafseer />
         <TaweelCarousel />
+        <MukhtasarCarousel />
         <AamDuroos />
       </div>
     </div>
