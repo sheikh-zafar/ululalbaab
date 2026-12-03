@@ -75,11 +75,10 @@ export default function HomeTafseer() {
 
   return (
     <section className="xxl:mx-16 xl:mx-16 lg:mx-16 sm:mx-12 md:mx-12 xxs:mx-5 xs:mx-5 s:mx-5 xxl:mt-20 xl:mt-20 lg:mt-20 sm:mt-12 md:mt-12 s:mt-8 xs:mt-8 xxs:mt-8">
-      <h2 className={`text-secondarytext xl:text-5xl xxl:text-5xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
+      <h2 className={`text-secondarytext xl:text-3xl xxl:text-3xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
         {category.category} - تفسیر القرآن
       </h2>
-      <hr className="bg-bgcolor text-2xl my-4" />
-      <div className="grid grid-cols-3 gap-4 xl:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 xs:grid-cols-1 xxs:grid-cols-1 xs:gap-4 xxs:gap-4 max-w-7xl mx-auto">
+      <div className="grid grid-cols-3 gap-4 xl:grid-cols-3 md:grid-cols-2 sm:grid-cols-2 xs:grid-cols-1 xxs:grid-cols-1 xs:gap-4 xxs:gap-4 max-w-7xl mx-auto mt-12">
         {featured.map((sub) => {
           const status = getStatus(sub);
           return (

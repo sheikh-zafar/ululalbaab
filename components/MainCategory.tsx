@@ -5,9 +5,8 @@ import Slider from "react-slick";
 import Link from "next/link";
 import { Box, IconButton } from "@mui/material";
 import localFont from "next/font/local";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Changa, Noto_Nastaliq_Urdu } from "next/font/google";
+import { KeyboardDoubleArrowLeft, KeyboardDoubleArrowRight } from "@mui/icons-material";
 
 const samarkan = localFont({
   src: "../public/font/samarkan.ttf",
@@ -37,8 +36,7 @@ const arrowSx = {
 
   bgcolor: "#e1b722",
   borderRadius: "0px",
-  border: "1px solid black",
-  borderBottom: "4px solid #a8840d",
+  borderBottom: "5px solid #a8840d",
   color: "black",
   width: "48%",
   transition: "all 75ms linear",
@@ -91,7 +89,6 @@ export default function MainCategory() {
 
   return (
     <div className="xxl:mx-16 xl:mx-16 lg:mx-16 sm:mx-12 md:mx-12 xxs:mx-5 xs:mx-5 s:mx-5 xxl:mt-20 xl:mt-20 lg:mt-20 sm:mt-12 md:mt-12 s:mt-8 xs:mt-8 xxs:mt-8">
-      {/* Header row: title on the left, left arrow + right arrow pushed to the right corner */}
       <Box
         sx={{
           display: "flex",
@@ -107,22 +104,32 @@ export default function MainCategory() {
         <Box sx={{ display: "flex", gap: 1 }}>
           <IconButton
             size="small"
-            sx={arrowSx}
+            sx={{
+              ...arrowSx,
+              color: "#306030",
+              borderTopLeftRadius: "10px",
+              borderBottomLeftRadius: "10px"
+            }
+            }
             onClick={() => sliderRef.current?.slickPrev()}
           >
-            <ChevronLeftIcon />
+            <KeyboardDoubleArrowLeft />
           </IconButton>
           <IconButton
             size="small"
-            sx={arrowSx}
+            sx={{
+              ...arrowSx,
+              color: "#306030",
+              borderTopRightRadius: "10px",
+              borderBottomRightRadius: "10px",
+            }}
             onClick={() => sliderRef.current?.slickNext()}
           >
-            <ChevronRightIcon />
+            <KeyboardDoubleArrowRight />
           </IconButton>
         </Box>
       </Box>
 
-      <hr className="bg-bgcolor text-2xl" />
 
       <Box sx={{ width: "100%", overflow: "hidden" }}>
         {/* Paper filter + gradient, defined once */}
@@ -187,31 +194,7 @@ export default function MainCategory() {
             );
           })}
         </Slider>
-        <Box sx={{ display: { xs: "flex", lg: "none", padding: "5px" } }} gap={2}>
-          <IconButton
-            size="small"
-            sx={{
-              ...arrowSx,
-              borderTopLeftRadius: "10px",
-              borderBottomLeftRadius: "10px"
-            }
-            }
-            onClick={() => sliderRef.current?.slickPrev()}
-          >
-            <ChevronLeftIcon />
-          </IconButton>
-          <IconButton
-            size="small"
-            sx={{
-              ...arrowSx,
-              borderTopRightRadius: "10px",
-              borderBottomRightRadius: "10px",
-            }}
-            onClick={() => sliderRef.current?.slickNext()}
-          >
-            <ChevronRightIcon />
-          </IconButton>
-        </Box>
+
       </Box>
     </div>
   );

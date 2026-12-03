@@ -2,59 +2,57 @@ import React from 'react'
 import logo from "../public/images/icon-192x192.png"
 import Image from 'next/image'
 import Link from 'next/link'
+import { getYear } from 'date-fns'
 
 export default function Footer() {
     return (
-        <div>
-            <footer className="bg-dovegray text-whiterock">
-                <div className="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
-                    <div className="flex flex-col xl:flex-col xxl:flex-col xxs:flex-col sm:flex-row sm:justify-between gap-6">
-                        <div className="mb-6 md:mb-0">
-                            <Link href="/" className="flex items-center">
-                                <Image src={logo} height={80} width={50} alt="Logo" />
-                                <span className="text-lg sm:text-xl xl:text-2xl font-semibold px-2 whitespace-normal xxs:whitespace-nowrap">
-                                    فضيلة الشيخ ظفر الحسن مدني حفظه اللّه
-                                </span>
-                            </Link>
-                        </div>
-
-                        <div className="grid grid-cols-1 s:grid-cols-1 xs:grid-cols-1 xxs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 xxl:grid-cols-3 gap-6">
-                            <div>
-                                <h2 className="mb-4 text-sm font-semibold uppercase">Links</h2>
-                                <ul className="font-medium space-y-2">
-                                    <li>
-                                        <Link href="/lecture-schedule" className="hover:underline">Schedule</Link>
-                                    </li>
-                                    <li>
-                                        <Link href="/duroos" className="hover:underline">Duroos</Link>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div>
-                                <h2 className="mb-4 text-sm font-semibold uppercase">Follow us</h2>
-                                <ul className="font-medium space-y-2">
-                                    <li>
-                                        <Link href="/social-media" className="hover:underline">Social Media</Link>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
+        <footer className="bg-dovegray text-whiterock mt-20">
+            <div className="mx-auto w-full max-w-7xl p-4 py-8">
+                <div className="flex flex-col xl:flex-col xxl:flex-col xxs:flex-col sm:flex-row sm:justify-between gap-6">
+                    <div className="mb-6 md:mb-0">
+                        <Link href="/" className="flex items-center">
+                            <Image src={logo} height={80} width={50} alt="Logo" />
+                            <span className="text-lg sm:text-xl xl:text-2xl font-semibold px-2 whitespace-normal xxs:whitespace-nowrap">
+                                فضيلة الشيخ ظفر الحسن مدني حفظه اللّه
+                            </span>
+                        </Link>
                     </div>
 
-                    <hr className="my-6 border-gray-200 sm:mx-auto lg:my-8" />
+                    <div className="grid grid-cols-1 s:grid-cols-1 xs:grid-cols-1 xxs:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 xxl:grid-cols-3 gap-6">
+                        <div>
+                            <h2 className="mb-4 text-sm font-semibold uppercase">Links</h2>
+                            <ul className="font-medium space-y-2">
+                                <li>
+                                    <Link href="/lecture-schedule" className="hover:underline">Schedule</Link>
+                                </li>
+                                <li>
+                                    <Link href="/duroos" className="hover:underline">Duroos</Link>
+                                </li>
+                            </ul>
+                        </div>
 
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-sm text-whiterock">
-                        <span className="text-center sm:text-left mb-4 sm:mb-0">
-                            © 2025 <Link href="/" className="hover:underline">فضيلة الشيخ ظفر الحسن مدني حفظه اللّه</Link>. All Rights Reserved.
-                        </span>
-                        <div className="flex justify-center space-x-5">
-                            {/* Social Media Icons (unchanged) */}
+                        <div>
+                            <h2 className="mb-4 text-sm font-semibold uppercase">Follow us</h2>
+                            <ul className="font-medium space-y-2">
+                                <li>
+                                    <Link href="/social-media" className="hover:underline">Social Media</Link>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
-            </footer>
 
-        </div>
+                <hr className="my-6 border-gray-200 sm:mx-auto lg:my-8" />
+
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between text-sm text-whiterock">
+                    <span className="text-center sm:text-left mb-4 sm:mb-0">
+                        © {new Date().getFullYear()} <Link href="/" className="hover:underline">فضيلة الشيخ ظفر الحسن مدني حفظه اللّه</Link>. All Rights Reserved.
+                    </span>
+                    <div className="flex justify-center space-x-5">
+                        {/* Social Media Icons (unchanged) */}
+                    </div>
+                </div>
+            </div>
+        </footer>
     )
 }

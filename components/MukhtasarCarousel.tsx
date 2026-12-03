@@ -6,8 +6,9 @@ import Link from "next/link";
 import { Box, IconButton } from "@mui/material";
 import localFont from "next/font/local"
 import { Changa, Noto_Nastaliq_Urdu } from "next/font/google";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import KeyboardDoubleArrowLeft from "@mui/icons-material/KeyboardDoubleArrowLeft";
+import KeyboardDoubleArrowRight from "@mui/icons-material/KeyboardDoubleArrowRight";
+
 
 const samarkan = localFont({
     src: '../public/font/samarkan.ttf', // Adjust the path based on your file location
@@ -35,8 +36,7 @@ const arrowSx = {
 
     bgcolor: "#e1b722",
     borderRadius: "0px",
-    border: "1px solid black",
-    borderBottom: "4px solid #a8840d",
+    borderBottom: "5px solid #a8840d",
     color: "black",
     width: "48%",
     transition: "all 75ms linear",
@@ -104,7 +104,7 @@ export default function MukhtasarCarousel() {
     const sliderRef = useRef<Slider>(null);
 
     return (
-        <div className="xxl:mx-14 xl:mx-14 lg:mx-16 sm:mx-12 md:mx-12 xxs:mx-5 xs:mx-5 s:mx-5 xxl:mt-20 xl:mt-20 lg:mt-20 sm:mt-12 md:mt-12 s:mt-8 xs:mt-8 xxs:mt-8">
+        <div className="xxl:mx-14 xl:mx-14 lg:mx-16 sm:mx-12 md:mx-12 xxs:mx-5 xs:mx-5 s:mx-5 xxl:mt-20 xl:mt-20 lg:mt-20 sm:mt-20 md:mt-20 s:mt-20 xs:mt-20 xxs:mt-20">
             <Box
                 sx={{
                     display: "flex",
@@ -113,11 +113,9 @@ export default function MukhtasarCarousel() {
                     mb: 2,
                 }}
             >
-                <h2 className={`text-secondarytext xl:text-5xl xxl:text-5xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
-                    Dawrah Ilmiyyah Mukhtasar دورہ علمیہ مختصر
+                <h2 className={`text-secondarytext xl:text-3xl xxl:text-3xl lg:text-5xl md:text-4xl sm:text-3xl xs:text-3xl xxs:text-3xl s:text-3xl font-extrabold font-poppins ${samarkan.className}`}>
+                    Mukhtasar Dawrah دورہ علمیہ مختصر
                 </h2>
-
-
             </Box>
 
 
@@ -171,24 +169,26 @@ export default function MukhtasarCarousel() {
                     size="small"
                     sx={{
                         ...arrowSx,
+                        color: "#306030",
                         borderTopLeftRadius: "10px",
                         borderBottomLeftRadius: "10px"
                     }
                     }
                     onClick={() => sliderRef.current?.slickPrev()}
                 >
-                    <ChevronLeftIcon />
+                    <KeyboardDoubleArrowLeft />
                 </IconButton>
                 <IconButton
                     size="small"
                     sx={{
                         ...arrowSx,
+                        color: "#306030",
                         borderTopRightRadius: "10px",
                         borderBottomRightRadius: "10px",
                     }}
                     onClick={() => sliderRef.current?.slickNext()}
                 >
-                    <ChevronRightIcon />
+                    <KeyboardDoubleArrowRight />
                 </IconButton>
             </Box>
         </div>
