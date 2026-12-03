@@ -8,7 +8,6 @@ import localFont from "next/font/local"
 import { Changa, Noto_Nastaliq_Urdu } from "next/font/google";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { borderLeft, width } from "@mui/system";
 
 const samarkan = localFont({
     src: '../public/font/samarkan.ttf', // Adjust the path based on your file location

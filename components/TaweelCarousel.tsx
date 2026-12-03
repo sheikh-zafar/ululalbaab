@@ -2,7 +2,6 @@
 
 import React, { useRef } from "react";
 import Slider from "react-slick";
-import Image from "next/image";
 import Link from "next/link";
 import { Box, IconButton } from "@mui/material";
 import localFont from "next/font/local"

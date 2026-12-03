@@ -2,9 +2,8 @@
 
 import React, { useRef } from "react";
 import Slider from "react-slick";
-import Image from "next/image";
 import Link from "next/link";
-import { Box, IconButton, Typography } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import localFont from "next/font/local";
 import { Changa, Noto_Nastaliq_Urdu } from "next/font/google";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
